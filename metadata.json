@@ -1,0 +1,6 @@
+{
+  "name": "Veiffy Memory Tutor",
+  "description": "An AI learning tutor with persistent, student-controlled long-term memory across conversations powered by Gemini and Firebase Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
