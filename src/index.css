@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-brand: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #111827;
+    background-color: #f7f8fa;
+  }
+
+  html.dark {
+    color: #f1f5f9;
+    background-color: #0b1120;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  /* Subtle accessible range slider for token budget control */
+  input[type="range"].budget-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 9999px;
+    background: #e5e7eb;
+    outline: none;
+  }
+
+  html.dark input[type="range"].budget-slider {
+    background: #334155;
+  }
+
+  input[type="range"].budget-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #1d4ed8;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.25);
+    cursor: pointer;
+  }
+
+  html.dark input[type="range"].budget-slider::-webkit-slider-thumb {
+    background: #60a5fa;
+    border-color: #0f172a;
+  }
+
+  input[type="range"].budget-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #1d4ed8;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.25);
+    cursor: pointer;
+  }
+
+  html.dark input[type="range"].budget-slider::-moz-range-thumb {
+    background: #60a5fa;
+    border-color: #0f172a;
+  }
+
+  input[type="range"].budget-slider:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.25);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

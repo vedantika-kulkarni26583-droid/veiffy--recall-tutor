@@ -1,6 +1,6 @@
 {
-  "name": "Veiffy Memory Tutor",
-  "description": "An AI learning tutor with persistent, student-controlled long-term memory across conversations powered by Gemini and Firebase Firestore.",
+  "name": "Recall Tutor",
+  "description": "Persistent and portable long-term memory tutor agent with token-budget context packing, conflict resolution, and an append-only audit log.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
