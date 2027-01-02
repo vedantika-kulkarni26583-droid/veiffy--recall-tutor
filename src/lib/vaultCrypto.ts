@@ -46,6 +46,28 @@ export function isWebCryptoAvailable(): boolean {
   );
 }
 
+function decodeBase64(value: string): Uint8Array | null {
+  try {
+    // Reject non-canonical base64 instead of letting atob accept malformed input.
+    if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value)) {
+      return null;
+    }
+    return new Uint8Array(atob(value).split("").map((char) => char.charCodeAt(0)));
+  } catch {
+    return null;
+  }
+}
+
+function isBase64OfLength(value: string, expectedBytes: number): boolean {
+  return decodeBase64(value)?.length === expectedBytes;
+}
+
+function isValidCiphertext(value: string): boolean {
+  const decoded = decodeBase64(value);
+  // AES-GCM appends a 128-bit authentication tag.
+  return decoded !== null && decoded.length >= 16;
+}
+
 export function isEncryptedVaultEnvelope(
   value: unknown,
 ): value is EncryptedVaultEnvelope {
@@ -57,14 +79,15 @@ export function isEncryptedVaultEnvelope(
     obj.version === 1 &&
     obj.kdf === "PBKDF2-SHA256" &&
     typeof obj.iterations === "number" &&
-    Number.isFinite(obj.iterations) &&
+    Number.isSafeInteger(obj.iterations) &&
     obj.iterations >= 100_000 &&
+    obj.iterations <= 2_000_000 &&
     typeof obj.salt === "string" &&
-    obj.salt.length > 0 &&
+    isBase64OfLength(obj.salt, 16) &&
     typeof obj.iv === "string" &&
-    obj.iv.length > 0 &&
+    isBase64OfLength(obj.iv, 12) &&
     typeof obj.ciphertext === "string" &&
-    obj.ciphertext.length > 0
+    isValidCiphertext(obj.ciphertext)
   );
 }
 
